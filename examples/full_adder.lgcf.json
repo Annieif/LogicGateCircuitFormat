@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "name": "Full_Adder",
+  "description": "一位全加器逻辑门级实现",
+  "ports": {
+    "inputs": ["A", "B", "Cin"],
+    "outputs": ["Sum", "Cout"]
+  },
+  "components": [
+    { "id": "xor1", "type": "XOR", "inputs": ["A", "B"], "output": "xor1_out" },
+    { "id": "and1", "type": "AND", "inputs": ["A", "B"], "output": "and1_out" },
+    { "id": "xor2", "type": "XOR", "inputs": ["xor1_out", "Cin"], "output": "Sum" },
+    { "id": "and2", "type": "AND", "inputs": ["xor1_out", "Cin"], "output": "and2_out" },
+    { "id": "or1", "type": "OR", "inputs": ["and1_out", "and2_out"], "output": "Cout" }
+  ],
+  "layout": { "direction": "left-to-right", "auto_route": true }
+}
